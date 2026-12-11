@@ -1,0 +1,262 @@
+@import "@rainbow-me/rainbowkit/styles.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: "Inter", sans-serif;
+}
+
+.bg-grid-pattern {
+  background-image: linear-gradient(rgba(20, 20, 20, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20, 20, 20, 0.03) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+.dark .bg-grid-pattern {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Animation keyframes */
+@keyframes slideInDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Apply animations */
+.animate-slide-in-down {
+  animation: slideInDown 0.6s ease-out forwards;
+}
+
+.animate-slide-in-up {
+  animation: slideInUp 0.6s ease-out forwards;
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft 0.3s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+/* RainbowKit styles (global) */
+
+
+@layer base {
+  :root {
+    --background: 240 10% 99%; /* Slightly lighter background */
+    --foreground: 240 10% 3.9%; /* Dark text */
+
+    --card: 240 10% 99%; /* Card background */
+    --card-foreground: 240 10% 3.9%; /* Card text */
+
+    --popover: 240 10% 99%; /* Popover background */
+    --popover-foreground: 240 10% 3.9%; /* Popover text */
+
+    --primary: 260 80% 60%; /* Vibrant purple-blue */
+    --primary-foreground: 0 0% 100%; /* White text on primary */
+
+    --secondary: 240 5% 95%; /* Light gray for secondary elements */
+    --secondary-foreground: 240 10% 3.9%; /* Dark text on secondary */
+
+    --muted: 240 5% 95%; /* Muted background */
+    --muted-foreground: 240 4% 46%; /* Muted text */
+
+    --accent: 240 5% 95%; /* Accent background */
+    --accent-foreground: 240 10% 3.9%; /* Accent text */
+
+    --destructive: 0 84.2% 60.2%; /* Red */
+    --destructive-foreground: 240 10% 98%; /* Light text on destructive */
+
+    --border: 240 6% 90%; /* Light border */
+    --input: 240 6% 90%; /* Light input border */
+    --ring: 260 80% 60%; /* Ring color same as primary */
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 240 10% 2%; /* Slightly darker background */
+    --foreground: 240 10% 95%; /* Slightly less bright text */
+
+    --card: 240 10% 2%; /* Card background */
+    --card-foreground: 240 10% 95%; /* Card text */
+
+    --popover: 240 10% 2%; /* Popover background */
+    --popover-foreground: 240 10% 95%; /* Popover text */
+
+    --primary: 260 80% 60%; /* Vibrant purple-blue (unchanged) */
+    --primary-foreground: 0 0% 100%; /* White text on primary (unchanged) */
+
+    --secondary: 240 4% 10%; /* Darker gray for secondary elements */
+    --secondary-foreground: 240 10% 95%; /* Light text on secondary */
+
+    --muted: 240 4% 10%; /* Muted background */
+    --muted-foreground: 240 4% 70%; /* Muted text (slightly brighter for contrast) */
+
+    --accent: 240 4% 10%; /* Accent background */
+    --accent-foreground: 240 10% 95%; /* Accent text */
+
+    --destructive: 0 62.8% 30.6%; /* Darker red (unchanged) */
+    --destructive-foreground: 240 10% 95%; /* Light text on destructive */
+
+    --border: 240 4% 10%; /* Dark border */
+    --input: 240 4% 10%; /* Dark input border */
+    --ring: 260 80% 60%; /* Ring color same as primary (unchanged) */
+  }
+
+  .light-purple, .dark-purple {
+    --primary: 260 80% 60%;
+    --ring: 260 80% 60%;
+  }
+
+  .light-blue, .dark-blue {
+    --primary: 210 80% 60%;
+    --ring: 210 80% 60%;
+  }
+
+  .light-green, .dark-green {
+    --primary: 145 63% 49%;
+    --ring: 145 63% 49%;
+  }
+
+  .light-red, .dark-red {
+    --primary: 0 72% 51%;
+    --ring: 0 72% 51%;
+  }
+
+  .light-orange, .dark-orange {
+    --primary: 25 95% 53%;
+    --ring: 25 95% 53%;
+  }
+
+  .light-yellow, .dark-yellow {
+    --primary: 48 96% 50%;
+    --ring: 48 96% 50%;
+  }
+
+  .light-pink, .dark-pink {
+    --primary: 340 82% 52%;
+    --ring: 340 82% 52%;
+  }
+
+  .light-indigo, .dark-indigo {
+    --primary: 263 70% 50%;
+    --ring: 263 70% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Inter", sans-serif;
+  }
+}
+
+/* Smooth transitions for theme changes */
+* {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
+
+/* Loading spinner animation */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* Page transition effects */
+.page-transition-enter {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.page-transition-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 300ms ease-in-out, transform 300ms ease-in-out;
+}
+
+.page-transition-exit {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.page-transition-exit-active {
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: opacity 300ms ease-in-out, transform 300ms ease-in-out;
+}
